@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AMMA Accesorios</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f7f7f7;
+}
+
+header {
+  background: #000;
+  color: white;
+  padding: 15px;
+  text-align: center;
+}
+
+.hero {
+  background: url('https://images.unsplash.com/photo-1548036328-c9fa89d128fa');
+  background-size: cover;
+  color: white;
+  padding: 80px 20px;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: 28px;
+}
+
+.btn {
+  background: #ff4d6d;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 8px;
+  text-decoration: none;
+  display: inline-block;
+  margin-top: 10px;
+}
+
+.filters {
+  text-align: center;
+  padding: 20px;
+}
+
+.filters button {
+  margin: 5px;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 6px;
+  background: #ddd;
+  cursor: pointer;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+  gap: 15px;
+  padding: 20px;
+}
+
+.card {
+  background: white;
+  padding: 10px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.card img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+.price {
+  color: #ff4d6d;
+  font-weight: bold;
+}
+
+footer {
+  background: #000;
+  color: white;
+  text-align: center;
+  padding: 15px;
+}
+</style>
+
+<script>
+function comprar(producto) {
+  let numero = "598XXXXXXXX"; // ← CAMBIAR
+  let mensaje = "Hola, quiero comprar: " + producto;
+  let url = "https://wa.me/" + numero + "?text=" + encodeURIComponent(mensaje);
+  window.open(url, "_blank");
+}
+
+function filtrar(categoria) {
+  let items = document.querySelectorAll(".card");
+  items.forEach(item => {
+    if (categoria === "todo" || item.classList.contains(categoria)) {
+      item.style.display = "block";
+    } else {
+      item.style.display = "none";
+    }
+  });
+}
+</script>
+
+</head>
+
+<body>
+
+<header>
+  <h2>AMMA Accesorios</h2>
+</header>
+
+<section class="hero">
+  <h1>Accesorios que definen tu estilo</h1>
+  <a class="btn" href="#productos">Ver catálogo</a>
+</section>
+
+<div class="filters">
+  <button onclick="filtrar('todo')">Todos</button>
+  <button onclick="filtrar('carteras')">Carteras</button>
+  <button onclick="filtrar('mochilas')">Mochilas</button>
+  <button onclick="filtrar('billeteras')">Billeteras</button>
+</div>
+
+<section class="products" id="productos">
+
+  <div class="card carteras">
+    <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3">
+    <h3>Cartera Beige</h3>
+    <p class="price">$1.290</p>
+    <button onclick="comprar('Cartera Beige')">Comprar por WhatsApp</button>
+  </div>
+
+  <div class="card mochilas">
+    <img src="https://images.unsplash.com/photo-1600180758890-6b94519a8ba6">
+    <h3>Mochila Urbana</h3>
+    <p class="price">$1.590</p>
+    <button onclick="comprar('Mochila Urbana')">Comprar por WhatsApp</button>
+  </div>
+
+  <div class="card billeteras">
+    <img src="https://images.unsplash.com/photo-1591561954557-26941169b49e">
+    <h3>Billetera Clásica</h3>
+    <p class="price">$690</p>
+    <button onclick="comprar('Billetera Clásica')">Comprar por WhatsApp</button>
+  </div>
+
+</section>
+
+<footer>
+  <p>© 2026 AMMA Accesorios</p>
+</footer>
+
+</body>
+</html>
